@@ -37,29 +37,37 @@ Artifact: `target/product-catalog-api-0.0.1-SNAPSHOT.jar`
 | Clone URL | `https://github.com/Hrushikesh-2101/product-catalog-api.git` |
 | Default branch | `main` |
 
-### Create repo on GitHub (if not exists)
+### Publish to GitHub (one-time)
 
-1. Open [New repository](https://github.com/new).
-2. **Repository name:** `product-catalog-api`
-3. **Description:** Spring Boot REST API for product catalog management
-4. Public · **Do not** add README (this repo includes one)
-5. Create repository, then push from local:
+Local git is ready (`main` branch, commit `780e48b`). The remote repo does not exist yet.
+
+**Option A — script (recommended)**
+
+```powershell
+# 1. Install CLI (approve UAC if prompted)
+winget install GitHub.cli
+
+# 2. Sign in (browser opens)
+gh auth login
+
+# 3. Create repo + push
+cd c:\Development-Workspace\POC\Backend\17
+.\scripts\publish-to-github.ps1
+```
+
+**Option B — Cursor / VS Code**
+
+1. **Source Control** → **Publish Branch** (sign in to GitHub when prompted).
+2. Repository name: `product-catalog-api`
+3. Owner: `Hrushikesh-2101`
+
+**Option C — manual**
+
+[Create repository](https://github.com/new) (name: `product-catalog-api`, no README), then:
 
 ```powershell
 cd c:\Development-Workspace\POC\Backend\17
-git init
-git branch -M main
-git add .
-git commit -m "Initial commit: product catalog API with Jenkins CI/CD"
-git remote add origin https://github.com/Hrushikesh-2101/product-catalog-api.git
 git push -u origin main
-```
-
-Or with [GitHub CLI](https://cli.github.com/):
-
-```powershell
-gh auth login
-gh repo create Hrushikesh-2101/product-catalog-api --public --source=. --remote=origin --push
 ```
 
 ---
